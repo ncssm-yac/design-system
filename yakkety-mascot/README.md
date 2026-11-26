@@ -111,6 +111,33 @@ Custom emoji for Google Chat, one per expression. Each is the full-body mascot w
 
 On dark themes the chocolate horns are faint, but the body and eyes still read as Yakkety down to 20px.
 
+## Celebration GIFs
+
+<img src="gifs/yakkety-yay-you.gif" width="120"> <img src="gifs/yakkety-thanks-a-yak.gif" width="120"> <img src="gifs/yakkety-team-yac.gif" width="120">
+
+Animated GIFs for shoutouts, kudos boards and Google Chat celebrations. Each is 360×360, loops forever and puts the mascot on paper, white or the cream tile. Yakkety only hops, sways and scales up; it is never rotated, recoloured or given props.
+
+| File | Says | Good for |
+| --- | --- | --- |
+| `yakkety-yay-you.gif` | YAY YOU! | Congrats, big wins |
+| `yakkety-thanks-a-yak.gif` | THANKS A YAK! | Thank-yous |
+| `yakkety-yaktastic.gif` | YAK-TASTIC! | Amazing work |
+| `yakkety-you-rock.gif` | YOU ROCK! | General kudos |
+| `yakkety-hey-superstar.gif` | HEY, SUPERSTAR | Someone who shone |
+| `yakkety-yay.gif` | YAKKETY YAY! | Celebrations, parties |
+| `yakkety-so-proud.gif` | SO PROUD OF YOU | Milestones, growth |
+| `yakkety-yak-you-very-much.gif` | YAK YOU VERY MUCH | Thanks for help or support |
+| `yakkety-team-yac.gif` | TEAM YAC! | Teamwork, the whole council |
+| `yakkety-best-yak-ever.gif` | BEST. YAK. EVER. | MVPs, the Catalyst Award |
+
+They're built from `png/yakkety-idle.png` and `png/yakkety-done.png` by `scripts/build-gifs.py`. The lettering is Montserrat ExtraBold, so pass a copy of that font:
+
+```bash
+cd yakkety-mascot
+pip install pillow
+python3 scripts/build-gifs.py path/to/Montserrat-ExtraBold.ttf
+```
+
 ## Wordmark
 
 <img src="wordmark/png/yakkety-lockup-horizontal-light.png" width="360" alt="Yakkety mascot next to the lowercase yakkety wordmark">
