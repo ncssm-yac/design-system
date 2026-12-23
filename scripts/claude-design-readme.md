@@ -45,8 +45,8 @@ The visual identity of NCSSM's Young Alumni Council (YAC): NCSSM Blue as the gro
 
 The components are slide markup, not a code library. Copy a card's HTML into a Claude Design slide (`project/slides/<id>.html`); slides take inline styles only, so the markup carries hex values of these tokens.
 
-- **Slide pieces**: `Eyebrow`, `AccentItem`, `RuledCard`, `OutlinedCard`, `CalloutPanel`, `ColumnHeader`, `Placeholder`, `SlideFooter`.
-- **Slide templates**: `CoverSlide`, `AgendaSlide`, `DividerSlide`, `PhotoDividerSlide`, `AnnouncementsSlide`, `StatementSlide`, `TwoColumnSlide`, `StatChartSlide`, `PhotoGridSlide`, `CatalystTeaseSlide`, `CatalystRevealSlide`, `ClosingSlide`.
+- **Slide pieces**: `Eyebrow`, `AccentItem`, `RuledCard`, `OutlinedCard`, `CalloutPanel`, `ColumnHeader`, `Placeholder`, `SlideFooter`, `SpeechBubble`, `TopicIcons`.
+- **Slide templates**: `CoverSlide`, `AgendaSlide`, `DividerSlide`, `PhotoDividerSlide`, `AnnouncementsSlide`, `StatementSlide`, `TwoColumnSlide`, `StatChartSlide`, `PhotoGridSlide`, `CatalystTeaseSlide`, `CatalystRevealSlide`, `ClosingSlide`, `CelebrationCoverSlide`, `DiscussionSlide`, `IconCardsSlide`, `TimelineSlide`.
 
 A biweekly runs: `CoverSlide` (doubles as the opener) → `AgendaSlide` (sections 01–05, no times) → a `DividerSlide` before each section and content slides inside it → `CatalystTeaseSlide` → `CatalystRevealSlide` → `ClosingSlide`, which is always last. Every slide uses `data-transition="fade"` except the Catalyst tease, which uses `magic` so `#catalyst-dot` carries into the reveal.
 
@@ -66,8 +66,13 @@ A biweekly runs: `CoverSlide` (doubles as the opener) → `AgendaSlide` (section
 - Place the mascot on `paper`, `white` or `yakkety-cream-tile` only, with a quarter of its width as clear space. Never on `blue`, `orange` or `midnight`, never recoloured, cropped or given props. On a dark background use `yakkety-lockup-horizontal-dark` or `yakkety-lockup-stacked-dark`, which put it on its cream circle.
 - It appears when it has something to say: tech updates, the AI workshop, a status. It is not decoration on every slide.
 
+## Member images
+
+- Headshots, group photos and illustrated avatars of members are in the YAC's private shared drive, not in this system: YAC General → Team Photos (https://drive.google.com/drive/folders/1cGkqDbKzG1sawSN8-KsWxHIgojpNto9- for headshots, https://drive.google.com/drive/folders/1VNtfAmQtLcXsGosyDKkz67zzDRg54wQk for avatars).
+- Use a member's headshot in a circle, or their initials on `blue` when there isn't one. Don't mix photos and avatars on a slide.
+
 ## Iconography
 
-- The decks use almost no icons: the Orange dot does the work of a bullet or marker. In Claude Design slides, `<x-icon>` is fine for a media frame (`Play`, `Image`) in `orange` on `midnight`.
+- Topic icons (`TopicIcons`) sit beside a heading in a card, at 120px or 68px, on `paper` or `white`. They are never bullets or decoration: the Orange dot still does the work of a marker. In Claude Design slides, `<x-icon>` is fine for a media frame (`Play`, `Image`) in `orange` on `midnight`.
 - No emoji as icons or section markers.
 - QR codes stand in for links on slides: 200–232px square, on a `white` card, with a `slide-label-small` caption ("RSVP", "Scan to open").

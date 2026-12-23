@@ -1,0 +1,23 @@
+// The YAC topic icons: flat shapes on a tinted circle, 100 x 100.
+// Edit here, then run `node scripts/build.mjs` from icons/.
+export const ICONS = {
+  pair: { use: "Two people sharing a job", tint: "#DCEAF6", art: `<circle cx="35" cy="38" r="10.0" fill="#346094"/><path d="M17.5 70.5a17.5 18.75 0 0 1 35.0 0z" fill="#346094"/><circle cx="65" cy="38" r="10.0" fill="#D57E00"/><path d="M47.5 70.5a17.5 18.75 0 0 1 35.0 0z" fill="#D57E00"/>` },
+  star: { use: "Something to celebrate or keep", tint: "#FFF1BF", art: `<path d="M50 20l9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3z" fill="#D57E00"/>` },
+  sprout: { use: "Growth, something new", tint: "#DDEBD3", art: `<path d="M47 78V48h6v30z" fill="#4B8B2A"/><path d="M50 52C50 36 40 28 24 28c0 16 10 25 26 24z" fill="#4B8B2A"/><path d="M50 46c0-14 9-21 25-21 0 15-9 22-25 21z" fill="#7DB35C"/><rect x="30" y="74" width="40" height="8" rx="4" fill="#D57E00"/>` },
+  levels: { use: "Several levels working together", tint: "#DCEAF6", art: `<rect x="38" y="24" width="24" height="15" rx="4" fill="#D57E00"/><rect x="28" y="43" width="44" height="15" rx="4" fill="#F4C300"/><rect x="18" y="62" width="64" height="15" rx="4" fill="#346094"/>` },
+  steps: { use: "Progress one step at a time", tint: "#FAE3C2", art: `<path d="M20 78V66h16V54h16V42h16v36z" fill="#346094"/><rect x="59" y="18" width="4" height="25" fill="#1C2633"/><path d="M63 18l19 8-19 8z" fill="#D57E00"/>` },
+  door: { use: "An opening, a way in", tint: "#FFF1BF", art: `<rect x="32" y="22" width="36" height="56" rx="3" fill="#F4C300"/><path d="M32 22l24 7v56l-24-7z" fill="#346094"/><circle cx="50" cy="56" r="3" fill="#FFFFFF"/><rect x="22" y="76" width="56" height="4" rx="2" fill="#1C2633"/>` },
+  handoff: { use: "One person passing a job to another", tint: "#DDEBD3", art: `<circle cx="26" cy="46" r="8" fill="#346094"/><path d="M12 72a14 15 0 0 1 28 0z" fill="#346094"/><circle cx="74" cy="46" r="8" fill="#D57E00"/><path d="M60 72a14 15 0 0 1 28 0z" fill="#D57E00"/><path d="M32 32Q50 16 66 30" stroke="#1C2633" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M71 36l-14-2 10-11z" fill="#1C2633"/>` },
+  chair: { use: "A person at a table: a role or a committee", tint: "#FAE3C2", art: `<circle cx="50" cy="34" r="8.8" fill="#D57E00"/><path d="M34.599999999999994 62.6a15.400000000000002 16.5 0 0 1 30.800000000000004 0z" fill="#D57E00"/><rect x="22" y="66" width="56" height="10" rx="5" fill="#346094"/>` },
+  stagger: { use: "Overlapping or staggered terms", tint: "#DCEAF6", art: `<rect x="20" y="27" width="40" height="13" rx="6" fill="#346094"/><rect x="38" y="44" width="40" height="13" rx="6" fill="#D57E00"/><rect x="28" y="61" width="28" height="13" rx="6" fill="#F4C300"/>` },
+  calendar: { use: "Dates and schedules", tint: "#FAE3C2", art: `<rect x="24" y="28" width="52" height="48" rx="7" fill="#FFFFFF"/><path d="M24 44v-9a7 7 0 0 1 7-7h38a7 7 0 0 1 7 7v9z" fill="#346094"/><rect x="35" y="21" width="6" height="13" rx="3" fill="#1C2633"/><rect x="59" y="21" width="6" height="13" rx="3" fill="#1C2633"/><rect x="33" y="52" width="13" height="13" rx="3" fill="#D57E00"/>` },
+  plus: { use: "Adding a person", tint: "#FFF1BF", art: `<circle cx="42" cy="38" r="10.0" fill="#346094"/><path d="M24.5 70.5a17.5 18.75 0 0 1 35.0 0z" fill="#346094"/><circle cx="70" cy="66" r="13" fill="#D57E00"/><path d="M70 59v14M63 66h14" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>` },
+  advice: { use: "Advice, mentoring, support", tint: "#DDEBD3", art: `<path d="M30 24h40a9 9 0 0 1 9 9v22a9 9 0 0 1-9 9H50L36 78V64h-6a9 9 0 0 1-9-9V33a9 9 0 0 1 9-9z" fill="#346094"/><path d="M50 56L38 44a7 7 0 0 1 12-7 7 7 0 0 1 12 7z" fill="#F4C300"/>` },
+  away: { use: "Time away, studying abroad", tint: "#DCEAF6", art: `<path d="M40 32v-7h20v7" stroke="#1C2633" stroke-width="5" fill="none" stroke-linejoin="round"/><rect x="22" y="32" width="56" height="42" rx="7" fill="#D57E00"/><rect x="32" y="32" width="5" height="42" fill="#F4C300"/><rect x="63" y="32" width="5" height="42" fill="#F4C300"/>` },
+  select: { use: "Choosing, applying, approving", tint: "#FFF1BF", art: `<rect x="27" y="24" width="46" height="54" rx="6" fill="#FFFFFF"/><rect x="39" y="19" width="22" height="11" rx="4" fill="#346094"/><path d="M36 53l10 10 18-20" stroke="#D57E00" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` },
+};
+
+export function iconSVG(name, size = 100) {
+  const { tint, art } = ICONS[name];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${size}" height="${size}"><circle cx="50" cy="50" r="50" fill="${tint}"/>${art}</svg>`;
+}

@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ICONS, iconSVG } from "../icons/src/icons.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = process.argv[2] || join(root, "dist/claude-design");
@@ -20,6 +21,50 @@ const T = json("typography/tokens.json");
 const S = json("slides/tokens.json");
 const Y = json("yakkety-mascot/tokens.json").color.yakkety;
 const FONT_LINK = `<link rel="stylesheet" href="${T.font.family.sans.href}">`;
+
+// ---------- uploaded images ----------
+const ASSETS = {
+  "NCSSM marks": {
+    tile: "l",
+    // name: [upload id, repo path]
+    files: {
+      "ncssm-horizontal-fullcolor.svg": ["63ce244a3c91c39713d1aa7592ce707f", "ncssm-marks/svg/ncssm-horizontal-fullcolor.svg"],
+      "ncssm-stacked-fullcolor.svg": ["f0fca0d92802585b15fb7359cf799d3f", "ncssm-marks/svg/ncssm-stacked-fullcolor.svg"],
+      "ncssm-abbreviated-fullcolor.svg": ["e0dc3c0fc0631a8bd8a72a4098b7e5d0", "ncssm-marks/svg/ncssm-abbreviated-fullcolor.svg"],
+      "ncssm-horizontal-fullcolor.png": ["87dabefae96fe5fe3d37c005019de1e1", "ncssm-marks/png/ncssm-horizontal-fullcolor.png"],
+      "ncssm-stacked-fullcolor.png": ["8a66b72feee12145ec18068a505cbce3", "ncssm-marks/png/ncssm-stacked-fullcolor.png"],
+      "ncssm-abbreviated-fullcolor.png": ["cbe6357f9aaae40ccfec3632d92b4518", "ncssm-marks/png/ncssm-abbreviated-fullcolor.png"],
+      "ncssm-foundation-blue.png": ["a8cb5e894e4f51613cfb6ab87b5a02de", "ncssm-marks/png/ncssm-foundation-blue.png"],
+      "ncssm-foundation-white.png": ["6ddcba12fc3d925326313c164fd478f6", "ncssm-marks/png/ncssm-foundation-white.png"],
+      "durham-unicorn-blue.png": ["a3122ca3328d2f7391c22bf59520a488", "ncssm-marks/png/durham-unicorn-blue.png"],
+      "morganton-dragon-head-green.png": ["9472706ecccf209e6ea3ae7c27c28b33", "ncssm-marks/png/morganton-dragon-head-green.png"],
+    },
+  },
+  Yakkety: {
+    tile: "m",
+    files: {
+      "yakkety-idle.svg": ["4ff091e26a8cbb950ac3714cc327383c", "yakkety-mascot/svg/yakkety-idle.svg"],
+      "yakkety-thinking.svg": ["081776ff900405515133c86e8d02b767", "yakkety-mascot/svg/yakkety-thinking.svg"],
+      "yakkety-done.svg": ["2576e0e1c2cfbe447aaaae2fc6f34e49", "yakkety-mascot/svg/yakkety-done.svg"],
+      "yakkety-needs-you.svg": ["2685707a16f97bbe478a5b1aa3a7f8c7", "yakkety-mascot/svg/yakkety-needs-you.svg"],
+      "yakkety-oops.svg": ["4576dd6848ffc952505697cf949c9a39", "yakkety-mascot/svg/yakkety-oops.svg"],
+      "yakkety-icon.svg": ["092bc8910fb91393b893dc0ded3e9f18", "yakkety-mascot/icon/yakkety-icon.svg"],
+      "yakkety-icon-512.png": ["227c94214ee892258909ffde1ac2bdc0", "yakkety-mascot/icon/png/yakkety-icon-512.png"],
+      "yakkety-avatar.svg": ["905b6fef8929890f4b495ed8c250bb3c", "yakkety-mascot/avatar/yakkety-avatar.svg"],
+      "yakkety-avatar-circle.svg": ["0211c13d6b7167f02df39ee3b39fe37c", "yakkety-mascot/avatar/yakkety-avatar-circle.svg"],
+      "yakkety-avatar-512.png": ["987a8947a60fe7acd71975339d26807b", "yakkety-mascot/avatar/yakkety-avatar-512.png"],
+      "yakkety-wordmark-toffee.svg": ["d6fd77af8d9796d470f7b59cb7c86677", "yakkety-mascot/wordmark/yakkety-wordmark-toffee.svg"],
+      "yakkety-wordmark-chocolate.svg": ["9c8c835c1c237a4e0c778bc77f76f836", "yakkety-mascot/wordmark/yakkety-wordmark-chocolate.svg"],
+      "yakkety-wordmark-white.svg": ["24cf83fc60a79fc65e6af727d1666a1a", "yakkety-mascot/wordmark/yakkety-wordmark-white.svg"],
+      "yakkety-wordmark-toffee.png": ["1011584ed98eefe485e001ba32f79f65", "yakkety-mascot/wordmark/png/yakkety-wordmark-toffee.png"],
+      "yakkety-lockup-horizontal-light.svg": ["e2744643973778af0ed209927a68d2b6", "yakkety-mascot/wordmark/yakkety-lockup-horizontal-light.svg"],
+      "yakkety-lockup-horizontal-light.png": ["c01215c897b2a41a646cc1fa892671e5", "yakkety-mascot/wordmark/png/yakkety-lockup-horizontal-light.png"],
+      "yakkety-lockup-horizontal-dark.svg": ["854835c9d58c2229c64f22dbed2a50a1", "yakkety-mascot/wordmark/yakkety-lockup-horizontal-dark.svg"],
+      "yakkety-lockup-stacked-light.svg": ["59079f7dedfcbf1e576c8ea327faf92d", "yakkety-mascot/wordmark/yakkety-lockup-stacked-light.svg"],
+      "yakkety-lockup-stacked-dark.svg": ["eb4a3dd55ef8f81874283a300a77c775", "yakkety-mascot/wordmark/yakkety-lockup-stacked-dark.svg"],
+    },
+  },
+};
 
 // ---------- tokens.json ----------
 const colorTokens = [];
@@ -123,6 +168,10 @@ const TEMPLATES = [
   ["photo-grid", "PhotoGridSlide", "Photo grid", "Six photo tiles and a dot-and-date caption. Midnight."],
   ["catalyst-tease", "CatalystTeaseSlide", "Catalyst tease", "The Catalyst: a glowing Orange dot, no name yet. Midnight."],
   ["catalyst-reveal", "CatalystRevealSlide", "Catalyst reveal", "The dot grows into the member's photo; name and tagline build in. Midnight."],
+  ["cover-celebration", "CelebrationCoverSlide", "Celebration cover", "The cover with confetti and a laughing Yakkety. Blue."],
+  ["discussion", "DiscussionSlide", "Discussion", "Two or three open questions in big cream boxes. Paper."],
+  ["icon-cards", "IconCardsSlide", "Icon cards", "Four ideas, each with a topic icon. Paper."],
+  ["timeline", "TimelineSlide", "Timeline", "Rows of bars over time, with a Today line and a key. Paper."],
   ["closing", "ClosingSlide", "Before we go", "Orange-ruled cards and a Blue card for the next meeting. Paper."],
 ];
 const WHEN = {
@@ -137,11 +186,19 @@ const WHEN = {
   PhotoGridSlide: "Use it for event recaps. Replace each tile with an img (object-fit: cover, 12px corners).",
   CatalystTeaseSlide: "Use it as the second-last section of a biweekly: the member recognition. No name on this slide. It uses data-transition=\"magic\" so #catalyst-dot grows into the reveal.",
   CatalystRevealSlide: "Follows the tease. Put the member's headshot in the circle; the lines build in one at a time.",
+  CelebrationCoverSlide: "Use it for retreats, socials and end-of-semester decks; regular meetings use CoverSlide. Yakkety stays on the cream circle. Keep each title line under about 11 characters.",
+  DiscussionSlide: "Use it when the room should talk. Questions are open-ended and under about 15 words. The strip on top is optional: up to four ideas, headings only. Shorten the last question if it gets close to Yakkety.",
+  IconCardsSlide: "Use it for two to four ideas or principles. Pick icons from TopicIcons; if one idea has no fitting icon, drop all of them.",
+  TimelineSlide: "Use it for terms, phases or plans over time. Columns start at 462px and are 190px wide. One bar per continuous stretch, hatched for tentative, row names in the left column.",
   ClosingSlide: "Use it as the last slide (“Before we go”); nothing comes after it. White cards with an Orange top rule for asks and dates, one Blue card for the next meeting. QR codes go at the bottom of a card (200 × 200, object-fit: contain), URLs in the notes.",
 };
+const YAK_SRC = /src="\.\.\/yakkety-mascot\/png\/yakkety-([a-z-]+)\.png"/g;
+const yakAsset = (s) => `/_blob/${ASSETS.Yakkety.files[`yakkety-${s}.svg`][0]}`;
 for (const [file, comp, label, subtitle] of TEMPLATES) {
   const section = read(`slides/templates/${file}.html`).trim();
-  const staged = section.replace(/<section /, '<section class="slide" ');
+  // In the repo Yakkety is a relative path; here it's the system's uploaded asset.
+  const staged = section.replace(/<section /, '<section class="slide" ').replace(YAK_SRC, (_, s) => `src="${yakAsset(s)}"`);
+  const portable = section.replace(YAK_SRC, 'src="yakkety-$1.svg"');
   out(`components/${comp}/preview.html`, `${marker("Slide templates", 540, subtitle)}
 ${FONT_LINK}
 ${BASE}
@@ -161,10 +218,10 @@ The ${label.toLowerCase()} slide of a YAC deck, on Claude Design's 1920 × 1080 
 
 ${WHEN[comp]}
 
-Copy the markup below into \`project/slides/<id>.html\` of a Claude Design deck and set the section's \`id\` to the slide id. Replace every \`[bracketed]\` placeholder with real content or leave it bracketed with an owner (\`[Lily — one-line update]\`); never invent figures or names. The \`<aside>\` is the speaker notes. Claude Design slides take inline styles only, so the colours are hex values of the tokens (Blue \`#346094\`, Orange \`#d57e00\`, Midnight \`#1c2633\`, Paper \`#f7f5f0\`, Slate \`#5a6878\`).
+Copy the markup below into \`project/slides/<id>.html\` of a Claude Design deck and set the section's \`id\` to the slide id. Replace every \`[bracketed]\` placeholder with real content or leave it bracketed with an owner (\`[Lily — one-line update]\`); never invent figures or names. The \`<aside>\` is the speaker notes. Where an image is \`yakkety-<state>.svg\`, use that file from the Yakkety assets. Claude Design slides take inline styles only, so the colours are hex values of the tokens (Blue \`#346094\`, Orange \`#d57e00\`, Midnight \`#1c2633\`, Paper \`#f7f5f0\`, Slate \`#5a6878\`).
 
 \`\`\`html
-${section}
+${portable}
 \`\`\`
 `);
 }
@@ -272,14 +329,30 @@ const PIECES = [
 </div>`,
     guide: "Put it on every content slide; covers and dividers have none. A 56px round profile picture (the member's headshot with `object-fit:cover`, or a Blue circle with their initials in Paper when there is no headshot; Night with Haze on Midnight) then the presenter's first name in a `slide-footer` line in `slate` (`haze` on Midnight), pinned `right:128px; bottom:48px; width:800px`, right-aligned: the first name, `&` between two presenters, one picture per presenter. No slide numbers, so slides can move at the last minute. A slide with a footer uses padding 128px 128px 160px.",
   },
+  {
+    name: "SpeechBubble", sub: "Yakkety saying one short line.",
+    html: `<div style="padding:48px"><div style="display:flex;flex-direction:row;align-items:center">
+  <img src="yakkety-done.svg" alt="Yakkety the yak, laughing happily" style="width:127px;height:128px;object-fit:contain">
+  <svg data-alt="decorative" viewBox="0 0 26 36" width="26" height="36" style="width:26px;height:36px"><path d="M26 0L0 18L26 36z" fill="#ffe9d2"/></svg>
+  <div style="background:#ffe9d2;border-radius:20px;padding:18px 28px"><p style="font-size:30px;font-weight:700;line-height:1.25;color:#1c2633">Yak-tastic work, chairs!</p></div>
+</div></div>`,
+    guide: "Use it when Yakkety has one thing to say: a cheer, a nudge or the main point. One per slide, one line, up to about eight words, on `paper` or `white`. The image is `yakkety-<state>.svg` from the Yakkety assets: `done` for a cheer, `needs-you` for a question. If Yakkety is on the right, flip the tail to `M0 0L26 18L0 36z`. Never put a real person's words in the bubble.",
+  },
+  {
+    name: "TopicIcons", sub: "Fourteen flat icons on tinted circles, for slide cards.", height: 220,
+    html: `<div style="display:flex;flex-direction:row;flex-wrap:wrap;gap:32px 24px;padding:48px">
+${Object.keys(ICONS).map((n) => `  <div style="width:144px;display:flex;flex-direction:column;align-items:center;gap:12px">${iconSVG(n, 120).replace(' xmlns="http://www.w3.org/2000/svg"', ' data-alt="decorative"')}<p style="font-size:24px;font-weight:600;color:#5a6878">${n}</p></div>`).join("\n")}
+</div>`,
+    guide: `Copy one \`<svg>\` beside the heading it explains: 120px in a big card, 68px in a small one. On \`paper\` or \`white\` only, never as a bullet, and never recoloured. Every card in a set gets one, or none do.\n\n${Object.entries(ICONS).map(([n, i]) => `- \`${n}\`: ${i.use}`).join("\n")}`,
+  },
 ];
 for (const p of PIECES) {
-  out(`components/${p.name}/preview.html`, `${marker("Slide pieces", 220, p.sub)}
+  out(`components/${p.name}/preview.html`, `${marker("Slide pieces", p.height || 220, p.sub)}
 ${FONT_LINK}
 ${BASE}
 <style>.frame{width:640px;overflow:hidden}.scale{width:1280px;transform:scale(.5);transform-origin:0 0}</style>
 <div class="stage frame"><div class="scale">
-${p.html}
+${p.html.replace(/src="yakkety-([a-z-]+)\.svg"/g, (_, s) => `src="${yakAsset(s)}"`)}
 </div></div>
 `);
   out(`components/${p.name}/README.md`, `# ${p.name}
@@ -329,48 +402,6 @@ html,body{margin:0;background:${v("paper")}}
 out("README.md", read("scripts/claude-design-readme.md"));
 
 // ---------- asset groups ----------
-const ASSETS = {
-  "NCSSM marks": {
-    tile: "l",
-    // name: [upload id, repo path]
-    files: {
-      "ncssm-horizontal-fullcolor.svg": ["63ce244a3c91c39713d1aa7592ce707f", "ncssm-marks/svg/ncssm-horizontal-fullcolor.svg"],
-      "ncssm-stacked-fullcolor.svg": ["f0fca0d92802585b15fb7359cf799d3f", "ncssm-marks/svg/ncssm-stacked-fullcolor.svg"],
-      "ncssm-abbreviated-fullcolor.svg": ["e0dc3c0fc0631a8bd8a72a4098b7e5d0", "ncssm-marks/svg/ncssm-abbreviated-fullcolor.svg"],
-      "ncssm-horizontal-fullcolor.png": ["87dabefae96fe5fe3d37c005019de1e1", "ncssm-marks/png/ncssm-horizontal-fullcolor.png"],
-      "ncssm-stacked-fullcolor.png": ["8a66b72feee12145ec18068a505cbce3", "ncssm-marks/png/ncssm-stacked-fullcolor.png"],
-      "ncssm-abbreviated-fullcolor.png": ["cbe6357f9aaae40ccfec3632d92b4518", "ncssm-marks/png/ncssm-abbreviated-fullcolor.png"],
-      "ncssm-foundation-blue.png": ["a8cb5e894e4f51613cfb6ab87b5a02de", "ncssm-marks/png/ncssm-foundation-blue.png"],
-      "ncssm-foundation-white.png": ["6ddcba12fc3d925326313c164fd478f6", "ncssm-marks/png/ncssm-foundation-white.png"],
-      "durham-unicorn-blue.png": ["a3122ca3328d2f7391c22bf59520a488", "ncssm-marks/png/durham-unicorn-blue.png"],
-      "morganton-dragon-head-green.png": ["9472706ecccf209e6ea3ae7c27c28b33", "ncssm-marks/png/morganton-dragon-head-green.png"],
-    },
-  },
-  Yakkety: {
-    tile: "m",
-    files: {
-      "yakkety-idle.svg": ["4ff091e26a8cbb950ac3714cc327383c", "yakkety-mascot/svg/yakkety-idle.svg"],
-      "yakkety-thinking.svg": ["081776ff900405515133c86e8d02b767", "yakkety-mascot/svg/yakkety-thinking.svg"],
-      "yakkety-done.svg": ["2576e0e1c2cfbe447aaaae2fc6f34e49", "yakkety-mascot/svg/yakkety-done.svg"],
-      "yakkety-needs-you.svg": ["2685707a16f97bbe478a5b1aa3a7f8c7", "yakkety-mascot/svg/yakkety-needs-you.svg"],
-      "yakkety-oops.svg": ["4576dd6848ffc952505697cf949c9a39", "yakkety-mascot/svg/yakkety-oops.svg"],
-      "yakkety-icon.svg": ["092bc8910fb91393b893dc0ded3e9f18", "yakkety-mascot/icon/yakkety-icon.svg"],
-      "yakkety-icon-512.png": ["227c94214ee892258909ffde1ac2bdc0", "yakkety-mascot/icon/png/yakkety-icon-512.png"],
-      "yakkety-avatar.svg": ["905b6fef8929890f4b495ed8c250bb3c", "yakkety-mascot/avatar/yakkety-avatar.svg"],
-      "yakkety-avatar-circle.svg": ["0211c13d6b7167f02df39ee3b39fe37c", "yakkety-mascot/avatar/yakkety-avatar-circle.svg"],
-      "yakkety-avatar-512.png": ["987a8947a60fe7acd71975339d26807b", "yakkety-mascot/avatar/yakkety-avatar-512.png"],
-      "yakkety-wordmark-toffee.svg": ["d6fd77af8d9796d470f7b59cb7c86677", "yakkety-mascot/wordmark/yakkety-wordmark-toffee.svg"],
-      "yakkety-wordmark-chocolate.svg": ["9c8c835c1c237a4e0c778bc77f76f836", "yakkety-mascot/wordmark/yakkety-wordmark-chocolate.svg"],
-      "yakkety-wordmark-white.svg": ["24cf83fc60a79fc65e6af727d1666a1a", "yakkety-mascot/wordmark/yakkety-wordmark-white.svg"],
-      "yakkety-wordmark-toffee.png": ["1011584ed98eefe485e001ba32f79f65", "yakkety-mascot/wordmark/png/yakkety-wordmark-toffee.png"],
-      "yakkety-lockup-horizontal-light.svg": ["e2744643973778af0ed209927a68d2b6", "yakkety-mascot/wordmark/yakkety-lockup-horizontal-light.svg"],
-      "yakkety-lockup-horizontal-light.png": ["c01215c897b2a41a646cc1fa892671e5", "yakkety-mascot/wordmark/png/yakkety-lockup-horizontal-light.png"],
-      "yakkety-lockup-horizontal-dark.svg": ["854835c9d58c2229c64f22dbed2a50a1", "yakkety-mascot/wordmark/yakkety-lockup-horizontal-dark.svg"],
-      "yakkety-lockup-stacked-light.svg": ["59079f7dedfcbf1e576c8ea327faf92d", "yakkety-mascot/wordmark/yakkety-lockup-stacked-light.svg"],
-      "yakkety-lockup-stacked-dark.svg": ["eb4a3dd55ef8f81874283a300a77c775", "yakkety-mascot/wordmark/yakkety-lockup-stacked-dark.svg"],
-    },
-  },
-};
 const assetGroups = {};
 for (const [group, g] of Object.entries(ASSETS)) {
   const files = {};

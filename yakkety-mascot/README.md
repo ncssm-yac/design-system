@@ -93,6 +93,26 @@ For places that show Yakkety as a round profile picture: Google Chat, the Yaktio
 - `yakkety-avatar-circle.svg` draws its own circle, for places that show the image as is.
 - **Where it's used:** Yaktion Items embeds it in the board (`src/Board.html`, next to Yakkety's comments). Google Chat setup is in [`docs/google-chat.md`](docs/google-chat.md).
 
+## Speech bubble
+
+For a slide where Yakkety has one thing to say: a cheer, a nudge or the main point.
+
+```html
+<div style="display:flex; flex-direction:row; align-items:center">
+  <img src="yakkety-done.svg" alt="Yakkety the yak, laughing happily" style="width:127px; height:128px; object-fit:contain">
+  <svg viewBox="0 0 26 36" width="26" height="36" style="width:26px; height:36px"><path d="M26 0L0 18L26 36z" fill="#FFE9D2"/></svg>
+  <div style="background:#FFE9D2; border-radius:20px; padding:18px 28px">
+    <p style="font-size:30px; font-weight:700; line-height:1.25; color:#1C2633">Yak-tastic work, chairs!</p>
+  </div>
+</div>
+```
+
+- One bubble per slide, one line, up to about eight words. Not on every slide.
+- Match the expression to the line: `done` for a cheer, `needs-you` for a question.
+- The bubble and its tail are the cream tile `#FFE9D2` with no outline, and the text is Montserrat bold in Midnight. If Yakkety is on the right, flip the tail: `M0 0L26 18L0 36z`.
+- Put it on Paper or White, clear of any title or bar.
+- Yakkety speaks as itself. Never put words from a real person in the bubble.
+
 ## Emoji
 
 <img src="emoji/png/yakkety.png" width="32"> <img src="emoji/png/yakkety-thinking.png" width="32"> <img src="emoji/png/yakkety-done.png" width="32"> <img src="emoji/png/yakkety-needs-you.png" width="32"> <img src="emoji/png/yakkety-oops.png" width="32">
