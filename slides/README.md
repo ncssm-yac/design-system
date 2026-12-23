@@ -33,13 +33,18 @@ Status: **v1** (October 2026). Layout values: [`tokens.json`](tokens.json). Temp
 | `breakout.html` | Breakout rooms: room cards, Plan and Nominate, a minutes panel | Paper |
 | `teammate-tribute.html` | Teammate Tribute: the teammate's name, a line about them, quote cards | Paper |
 
+| `discussion.html` | Two or three open questions in big cream boxes, with an optional strip of ideas on top and Yakkety asking | Paper |
+| `icon-cards.html` | Four ideas, each with a topic icon, a heading and one sentence | Paper |
+| `timeline.html` | Rows of bars over seven periods, with phases, a Today line and a key | Paper |
+| `cover-celebration.html` | The cover with confetti and a laughing Yakkety, for retreats and socials | Blue |
+
 Text in `[brackets]` is a placeholder. The `<aside>` in each is the speaker notes.
 
 ## Layout
 
 - **Canvas** 1920 × 1080, **padding** 128px on every side (1664 × 824 inside). With a footer, the bottom padding is 160px.
 - **Title** top-left at the top margin, every time, so it never jumps between slides. Titles are never centred, except on the Catalyst tease.
-- **Footer (presenter tag)**: a small round profile picture, 56px, then the presenter's first name (`Lily`, `Iesha & Nandhini`) in a 24px Slate line, pinned `right:128px; bottom:48px`, right-aligned. Use the member's headshot (`<img>` with `object-fit:cover; border-radius:50%`) when there is one; otherwise a Blue circle with their initials in Paper (Night with Haze on Midnight slides). Two presenters get two pictures side by side. No slide numbers, so slides can be added or moved at the last minute. Covers, dividers and the Catalyst tease have no footer; a divider names a member presenter on a line under its title instead.
+- **Footer (presenter tag)**: a small round profile picture, 56px, then the presenter's first name (`Lily`, `Iesha & Nandhini`) in a 24px Slate line, pinned `right:128px; bottom:48px`, right-aligned. Use the member's headshot from the [YAC headshots folder](../member-images/) (`<img>` with `object-fit:cover; border-radius:50%`) when there is one; otherwise a Blue circle with their initials in Paper (Night with Haze on Midnight slides). Two presenters get two pictures side by side. No slide numbers, so slides can be added or moved at the last minute. Covers, dividers and the Catalyst tease have no footer; a divider names a member presenter on a line under its title instead.
 - **Spacing**: 20px inside blocks, 32px between cards, 64px between columns, 48–96px from title to content. Use `justify-content: space-between` to fill the height rather than leaving the bottom third empty.
 - **Corners**: 16px on cards and panels; ruled cards are square on top and round below (`0 0 16px 16px`); 12px on photo tiles.
 
@@ -54,6 +59,9 @@ Text in `[brackets]` is a placeholder. The `<aside>` in each is the speaker note
 | Callout panel | Blue, 16px corners, `36px 40px` padding, a Paper label at 80% opacity, then 40px semibold Paper text. For "Discuss", "Last call", "Next biweekly" |
 | Column header | 26px bold uppercase Blue label with `border-bottom: 2px solid #C9D3E0` and 20px bottom padding |
 | Placeholder | `3px dashed #C9D3E0`, Fog fill, bracketed copy in Slate: `[Rooftop photo — Akhil to source]` |
+| Question box | Cream `#FFE9D2`, 16px corners, 36px padding, a 72px Orange deep number, then a 42px semibold Midnight question. Only for questions to the room |
+| Topic icon | From [`../icons/`](../icons/): 120px in a big card, 68px in a small one, always beside a heading |
+| Speech bubble | Yakkety, a cream tail and a cream bubble with one short line; see [Speech bubble](../yakkety-mascot/README.md#speech-bubble) |
 | QR code | 200–232px square, `object-fit: contain`, on a white card with a small uppercase caption ("RSVP", "Scan to open"). The full URL goes in the notes |
 
 ## A deck's rhythm
@@ -71,9 +79,10 @@ Every slide uses `data-transition="fade"`, except the Catalyst tease, which uses
 - One idea per slide. A sentence headline beats a bulleted list; turn lists into cards, columns or a number.
 - Sentence-case titles. Uppercase only through the label style.
 - Never invent a number, a quote or a name. Unknowns go in brackets with an owner: `[Lily — one-line update]`.
+- Discussion questions are open-ended and under about 15 words. If the room can answer yes or no, rewrite it.
 - Speaker notes say who presents, for how long, and where the facts came from. Links go in the notes, not on the slide.
 - Don't put member nominee names or private data on slides.
-- Yakkety can appear on Paper slides (see [`../yakkety-mascot/`](../yakkety-mascot/)), never on Blue, Orange or Midnight.
+- Yakkety can appear on Paper slides (see [`../yakkety-mascot/`](../yakkety-mascot/)), never straight on Blue, Orange or Midnight. On a Blue cover it sits on a cream circle, as in `cover-celebration.html`.
 - NCSSM marks come from [`../ncssm-marks/`](../ncssm-marks/). Don't put an unofficial YAC logo on a slide until it's settled.
 
 ## Editing the templates
