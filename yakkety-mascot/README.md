@@ -4,7 +4,7 @@
 
 Yakkety is the AI Secretary of the NCSSM Young Alumni Council (YAC), and its mascot is a fun, friendly yak. The name comes from "yakkety yak" (chatter), and the yak gives us a character almost nobody in AI has.
 
-Status: **v1, locked** (October 2026). Signature colour: **Toffee**.
+Status: **v1, locked** (October 2026; `listening` added as the sixth expression in December 2026). Signature colour: **Toffee**.
 
 ## Quick start
 
@@ -60,7 +60,7 @@ What keeps it ours, not Duo's:
 | Cream tile | `#FFE9D2` | Icon and avatar background |
 | Ink | `#1E1B2E` | Pupils, closed eyes, speech bubble |
 
-`#F27B8E` (tongue) and `#8FD3F5` (sweat drop) appear only in the Done and Oops expressions.
+`#F27B8E` (tongue) and `#8FD3F5` (sweat drop) appear only in the Done and Oops expressions, and `#D57E00` (sound waves) only in Listening.
 
 ## Expressions
 
@@ -71,10 +71,9 @@ What keeps it ours, not Duo's:
 | <img src="png/yakkety-done.png" width="72"> | `done` | Task finished. The one big-joy face; save it for real wins. |
 | <img src="png/yakkety-needs-you.png" width="72"> | `needs-you` | Waiting on a decision or an approval |
 | <img src="png/yakkety-oops.png" width="72"> | `oops` | Something failed. Honest, not dramatic. |
+| <img src="png/yakkety-listening.png" width="72"> | `listening` | Taking in feedback or asking for it. Hoof cupped to one ear, eyes toward the sound. |
 
-**Slide pose: listening.** `poses/yakkety-listening.svg` (and `.png`) shows Yakkety cupping a hoof to one ear. It's for the "What we heard" slide only. It isn't a sixth expression: it has no emoji, avatar or app use, and the five above stay locked.
-
-Every state changes only the eyes, the mouth and one small extra (thought dots, a "!" bubble or a sweat drop). The body, horns, fringe and freckles never change, which keeps Yakkety recognisable.
+Every state changes only the eyes, the mouth and one small extra (thought dots, a "!" bubble or a sweat drop). `listening` also perks up one ear and raises one hoof to it, the only state that moves a limb. The body, horns, fringe and freckles never change, which keeps Yakkety recognisable.
 
 ## App icon
 
@@ -110,14 +109,14 @@ For a slide where Yakkety has one thing to say: a cheer, a nudge or the main poi
 ```
 
 - One bubble per slide, one line, up to about eight words. Not on every slide.
-- Match the expression to the line: `done` for a cheer, `needs-you` for a question.
+- Match the expression to the line: `done` for a cheer, `needs-you` for a question, `listening` when asking for feedback.
 - The bubble and its tail are the cream tile `#FFE9D2` with no outline, and the text is Montserrat bold in Midnight. If Yakkety is on the right, flip the tail: `M0 0L26 18L0 36z`.
 - Put it on Paper or White, clear of any title or bar.
 - Yakkety speaks as itself. Never put words from a real person in the bubble.
 
 ## Emoji
 
-<img src="emoji/png/yakkety.png" width="32"> <img src="emoji/png/yakkety-thinking.png" width="32"> <img src="emoji/png/yakkety-done.png" width="32"> <img src="emoji/png/yakkety-needs-you.png" width="32"> <img src="emoji/png/yakkety-oops.png" width="32">
+<img src="emoji/png/yakkety.png" width="32"> <img src="emoji/png/yakkety-thinking.png" width="32"> <img src="emoji/png/yakkety-done.png" width="32"> <img src="emoji/png/yakkety-needs-you.png" width="32"> <img src="emoji/png/yakkety-oops.png" width="32"> <img src="emoji/png/yakkety-listening.png" width="32">
 
 Custom emoji for Google Chat, one per expression. Each is the full-body mascot with that expression's extra, in a square with a thin margin and a transparent background. They're 128×128 PNGs in `emoji/png/`, with their SVGs in `emoji/`.
 
@@ -128,6 +127,7 @@ Custom emoji for Google Chat, one per expression. Each is the full-body mascot w
 | `yakkety-done.png` | `:yakkety-done:` |
 | `yakkety-needs-you.png` | `:yakkety-needs-you:` |
 | `yakkety-oops.png` | `:yakkety-oops:` |
+| `yakkety-listening.png` | `:yakkety-listening:` |
 
 **Adding them to Google Chat:** in any chat, click the emoji button, then **Create** next to **Search emojis**. Click **Upload image**, pick the PNG, use the name from the table and click **Save**. Custom emoji are shared across the Google Workspace organization. If **Create** is missing, a Workspace admin needs to turn on **Allow users to create custom emojis** (Admin console > Apps > Google Workspace > Google Chat > Emoji options).
 
@@ -221,6 +221,7 @@ The wordmark's letter shapes are saved in `src/wordmark-data.mjs`, so builds don
 | Two-tone horns, dark base with bone tips | Cream horns vanished against the cream tile. Real yak horns are dark with paler tips. |
 | Full-body icon with margin | A head-only crop looked rounder than the mascot, and a chest crop sat flush with the bottom edge |
 | Toffee freckles | Translucent pink blush looked muddy, and solid rose read as too feminine. Freckles read as a friendly outdoor animal. |
+| A sixth expression, listening | None of the first five fit a slide about what people told us. A hoof cupped to the ear reads at a glance and isn't a prop. |
 | Lowercase "yakkety" wordmark in Fredoka Bold | Chosen over a capital Y drawn as horns: next to the mascot the plain lowercase is cleaner, and it holds up at small sizes and on dark backgrounds. Nunito and Baloo 2 were also tried; Fredoka matched the mascot best. |
 
 Background research is in [`docs/research.md`](docs/research.md). The wordmark options we compared are in [`docs/wordmark-options.html`](docs/wordmark-options.html). [`docs/concept-sheet.html`](docs/concept-sheet.html) is the interactive concept sheet used during the design rounds; the colourway switcher on it shows retired options.

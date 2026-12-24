@@ -48,7 +48,7 @@ const ASSETS = {
       "yakkety-done.svg": ["2576e0e1c2cfbe447aaaae2fc6f34e49", "yakkety-mascot/svg/yakkety-done.svg"],
       "yakkety-needs-you.svg": ["2685707a16f97bbe478a5b1aa3a7f8c7", "yakkety-mascot/svg/yakkety-needs-you.svg"],
       "yakkety-oops.svg": ["4576dd6848ffc952505697cf949c9a39", "yakkety-mascot/svg/yakkety-oops.svg"],
-      "yakkety-listening.svg": ["f57380984c688d4943bba87610d7f2ad", "yakkety-mascot/poses/yakkety-listening.svg"],
+      "yakkety-listening.svg": ["32995c3176393188692d93dc2c0ed951", "yakkety-mascot/svg/yakkety-listening.svg"],
       "yakkety-icon.svg": ["092bc8910fb91393b893dc0ded3e9f18", "yakkety-mascot/icon/yakkety-icon.svg"],
       "yakkety-icon-512.png": ["227c94214ee892258909ffde1ac2bdc0", "yakkety-mascot/icon/png/yakkety-icon-512.png"],
       "yakkety-avatar.svg": ["905b6fef8929890f4b495ed8c250bb3c", "yakkety-mascot/avatar/yakkety-avatar.svg"],
@@ -206,13 +206,12 @@ const WHEN = {
   ClosingSlide: "Use it as the last slide (“Before we go”); nothing comes after it. White cards with an Orange top rule for asks and dates, one Blue card for the next meeting. QR codes go at the bottom of a card (200 × 200, object-fit: contain), URLs in the notes.",
 };
 const YAK_SRC = /src="\.\.\/yakkety-mascot\/png\/yakkety-([a-z-]+)\.png"/g;
-const POSE_SRC = /src="\.\.\/yakkety-mascot\/poses\/yakkety-([a-z-]+)\.png"/g;
 const yakAsset = (s) => `/_blob/${ASSETS.Yakkety.files[`yakkety-${s}.svg`][0]}`;
 for (const [file, comp, label, subtitle] of TEMPLATES) {
   const section = read(`slides/templates/${file}.html`).trim();
   // In the repo Yakkety is a relative path; here it's the system's uploaded asset.
-  const staged = section.replace(/<section /, '<section class="slide" ').replace(YAK_SRC, (_, s) => `src="${yakAsset(s)}"`).replace(POSE_SRC, (_, s) => `src="${yakAsset(s)}"`);
-  const portable = section.replace(YAK_SRC, 'src="yakkety-$1.svg"').replace(POSE_SRC, 'src="yakkety-$1.svg"');
+  const staged = section.replace(/<section /, '<section class="slide" ').replace(YAK_SRC, (_, s) => `src="${yakAsset(s)}"`);
+  const portable = section.replace(YAK_SRC, 'src="yakkety-$1.svg"');
   out(`components/${comp}/preview.html`, `${marker("Slide templates", 540, subtitle)}
 ${FONT_LINK}
 ${BASE}
@@ -456,14 +455,14 @@ Never separate the catalyst from the school's name, recolour, stretch or redraw 
 `);
 out("assets/Yakkety/README.md", `# Yakkety
 
-Yakkety, the YAC's AI secretary: a Toffee yak with five expressions, an app icon, a chat avatar, a wordmark and lockups. Flat colour in its own palette (\`yakkety-toffee\` and friends); it is not recoloured to Blue or Orange.
+Yakkety, the YAC's AI secretary: a Toffee yak with six expressions, an app icon, a chat avatar, a wordmark and lockups. Flat colour in its own palette (\`yakkety-toffee\` and friends); it is not recoloured to Blue or Orange.
 
 - \`yakkety-idle.svg\`: the default face.
 - \`yakkety-thinking.svg\`: working on something.
 - \`yakkety-done.svg\`: a real win; use sparingly.
 - \`yakkety-needs-you.svg\`: waiting on a decision.
 - \`yakkety-oops.svg\`: something failed; honest, not dramatic.
-- \`yakkety-listening.svg\`: a slide pose, hoof to ear, for the "What we heard" slide only. Not one of the five expressions.
+- \`yakkety-listening.svg\`: taking in feedback or asking for it, hoof cupped to one ear.
 - \`yakkety-icon.svg\`, \`yakkety-icon-512.png\`: app icon on the \`yakkety-cream-tile\` background, rounded corners.
 - \`yakkety-avatar.svg\`, \`yakkety-avatar-512.png\`: round profile picture (Google Chat, Yaktion Items). Square on cream with extra margin, so a platform's circle crop never clips the horns or hooves.
 - \`yakkety-avatar-circle.svg\`: the avatar with its own circle, for places that show the image uncropped.
