@@ -198,7 +198,7 @@ const WHEN = {
   IconCardsSlide: "Use it for two to four ideas or principles. Pick icons from TopicIcons; if one idea has no fitting icon, drop all of them.",
   YakketyDividerSlide: "Use it before a section in a deck without member presenters or a strong photo. Yakkety is `yakkety-idle` for a normal section and `yakkety-thinking` for an appendix. Keep each title line under about 11 characters.",
   FeedbackSlide: "Use it before proposing changes, to check you understood. Up to four points in the group's words, each with a topic icon. Never say who gave which feedback.",
-  ProposedChangeSlide: "Use one per change. The title states the change; don't add before-and-after or comparison slides. Four bullets at most, in regular sentences at 44px. Every risk gets its own mitigation box, joined by the arrow.",
+  ProposedChangeSlide: "Use one per change. The title states the change. Four bullets at most, in regular sentences at 44px. Every risk gets its own mitigation box, joined by the arrow.",
   EventCardsSlide: "Use it for two events of the same kind; put retreats and celebrations on separate slides. The Leadership panel is `tint-green` when someone starts and `tint-blue` when someone is announced. Each event keeps the same icon in every deck.",
   PathsSlide: "Use it to show several good ways to take part. Columns are made-up characters, never real members. Each semester is 78px tall; merge a longer role into one box. Keep the role colours.",
   ProgressionSlide: "Use it when people need to see handoffs semester by semester. Break columns are 92 to 106px and semesters 155px. Check dates with anyone named, and never name someone who hasn't been selected.",
