@@ -72,6 +72,8 @@ What keeps it ours, not Duo's:
 | <img src="png/yakkety-needs-you.png" width="72"> | `needs-you` | Waiting on a decision or an approval |
 | <img src="png/yakkety-oops.png" width="72"> | `oops` | Something failed. Honest, not dramatic. |
 
+**Slide pose: listening.** `poses/yakkety-listening.svg` (and `.png`) shows Yakkety cupping a hoof to one ear. It's for the "What we heard" slide only. It isn't a sixth expression: it has no emoji, avatar or app use, and the five above stay locked.
+
 Every state changes only the eyes, the mouth and one small extra (thought dots, a "!" bubble or a sweat drop). The body, horns, fringe and freckles never change, which keeps Yakkety recognisable.
 
 ## App icon

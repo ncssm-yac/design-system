@@ -2,7 +2,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..700;1,400..700&display=swap");
 
 :root {
-  /* Colour: brand, neutrals, dark surfaces, NCSSM accents (color/tokens.json) */
+  /* Colour: brand, neutrals, tints, dark surfaces, NCSSM accents (color/tokens.json) */
   --yac-blue: #346094;
   --yac-orange: #D57E00;
   --yac-orange-deep: #A05F00;
@@ -13,6 +13,14 @@
   --yac-mist: #C9D3E0;
   --yac-fog: #E2E6EC;
   --yac-blue-tint: #9FB4CF;
+  --yac-tint-blue: #DCEAF6;
+  --yac-tint-green: #DDEBD8;
+  --yac-tint-red: #FBE3E0;
+  --yac-tint-gold: #FCEBAE;
+  --yac-tint-purple: #D3B5CE;
+  --yac-tint-purple-light: #EFE4ED;
+  --yac-tint-gray: #D3D6DB;
+  --yac-tint-break: #EBE7DD;
   --yac-blue-deep: #2B5280;
   --yac-night: #2B3A50;
   --yac-haze: #A9B6C8;

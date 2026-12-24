@@ -32,11 +32,18 @@ Status: **v1** (October 2026). Layout values: [`tokens.json`](tokens.json). Temp
 | `social-update.html` | Social media update: headline, a frame for the latest post, a Blue "The ask" panel | Paper |
 | `breakout.html` | Breakout rooms: room cards, Plan and Nominate, a minutes panel | Paper |
 | `teammate-tribute.html` | Teammate Tribute: the teammate's name, a line about them, quote cards | Paper |
-
 | `discussion.html` | Two or three open questions in big cream boxes, with an optional strip of ideas on top and Yakkety asking | Paper |
 | `icon-cards.html` | Four ideas, each with a topic icon, a heading and one sentence | Paper |
 | `timeline.html` | Rows of bars over seven periods, with phases, a Today line and a key | Paper |
+| `divider-yakkety.html` | A divider with Yakkety on a cream circle, for a deck without presenters or photos | Blue |
+| `feedback.html` | "What we heard": four points in white cards, with Yakkety listening | Paper |
+| `proposed-change.html` | One change: what happens in large bullets, benefits, then each risk with an arrow to its mitigation | Paper |
+| `event-cards.html` | Two events side by side: icon, month, one line, what happens with leadership, what else happens | Paper |
+| `paths.html` | Example paths through YAC roles, one column each, by semester | Paper |
+| `progression.html` | Who holds a role and what comes next, with breaks as narrow columns | Paper |
 | `cover-celebration.html` | The cover with confetti and a laughing Yakkety, for retreats and socials | Blue |
+
+The last six before `cover-celebration.html` came from the January 2027 leadership plan deck.
 
 Text in `[brackets]` is a placeholder. The `<aside>` in each is the speaker notes.
 
@@ -62,6 +69,10 @@ Text in `[brackets]` is a placeholder. The `<aside>` in each is the speaker note
 | Question box | Cream `#FFE9D2`, 16px corners, 36px padding, a 72px Orange deep number, then a 42px semibold Midnight question. Only for questions to the room |
 | Topic icon | From [`../icons/`](../icons/): 120px in a big card, 68px in a small one, always beside a heading |
 | Speech bubble | Yakkety, a cream tail and a cream bubble with one short line; see [Speech bubble](../yakkety-mascot/README.md#speech-bubble) |
+| Group tab | A Blue tab hanging from the top edge at the left margin: 26px bold White, `16px 28px` padding, `0 0 14px 14px` corners. Names the group of slides ("Proposed Changes", "Appendix"). Use it in place of an eyebrow, with the title at 88px from the top |
+| Risk and mitigation | A light red box, a 64px Blue arrow, then a light green box, both the same size, 29px medium Midnight text. One row per risk |
+| Tinted panel | Benefits or "what happens" in light blue, a start or a fix in light green, a risk in light red. 16px corners, Midnight text. Values in [`../color/`](../color/#tints) |
+| Large bullets | 44px medium, 32px apart, in an 820px column, four at most. Regular sentences that end with a period |
 | QR code | 200–232px square, `object-fit: contain`, on a white card with a small uppercase caption ("RSVP", "Scan to open"). The full URL goes in the notes |
 
 ## A deck's rhythm
@@ -76,14 +87,24 @@ Every slide uses `data-transition="fade"`, except the Catalyst tease, which uses
 
 ## Writing slides
 
-- One idea per slide. A sentence headline beats a bulleted list; turn lists into cards, columns or a number.
+- One idea per slide. A sentence headline beats a bulleted list; turn lists into cards, columns or a number. When a proposal does need bullets, use `proposed-change.html`: few words, large type.
 - Sentence-case titles. Uppercase only through the label style.
 - Never invent a number, a quote or a name. Unknowns go in brackets with an owner: `[Lily — one-line update]`.
 - Discussion questions are open-ended and under about 15 words. If the room can answer yes or no, rewrite it.
 - Speaker notes say who presents, for how long, and where the facts came from. Links go in the notes, not on the slide.
 - Don't put member nominee names or private data on slides.
-- Yakkety can appear on Paper slides (see [`../yakkety-mascot/`](../yakkety-mascot/)), never straight on Blue, Orange or Midnight. On a Blue cover it sits on a cream circle, as in `cover-celebration.html`.
+- Yakkety can appear on Paper slides (see [`../yakkety-mascot/`](../yakkety-mascot/)), never straight on Blue, Orange or Midnight. On a Blue cover it sits on a cream circle, as in `cover-celebration.html` and `divider-yakkety.html`.
 - NCSSM marks come from [`../ncssm-marks/`](../ncssm-marks/). Don't put an unofficial YAC logo on a slide until it's settled.
+
+## Decisions
+
+From the January 2027 leadership plan deck:
+
+- **State the change; don't compare.** Before-and-after slides and comparison tables were tried and dropped. A title that says the change, with short bullets, was easier to follow.
+- **A mitigation gets its own box and an arrow.** Written under the risk, it read as a detail of the risk.
+- **Large type, few words.** 30px bullets were too small to read in the room, so they went to 44px and the wording was cut to fit.
+- **Tints, not more Orange.** Light blue, green and red carry the meaning. Orange stays for the dot and the Today marker.
+- **Feedback comes before the plan.** Show the challenges people raised, never who raised them.
 
 ## Editing the templates
 

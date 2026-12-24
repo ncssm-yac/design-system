@@ -27,9 +27,26 @@ Status: **v1** (October 2026). Values: [`tokens.json`](tokens.json), or `--yac-*
 | Night | `#2B3A50` | Photo placeholders on Midnight |
 | Haze | `#A9B6C8` | Secondary text on Midnight |
 
+## Tints
+
+Light fills for panels and role charts (January 2027). Always with Midnight text, and always with a label, so colour is never the only signal.
+
+| Token | Hex | Used for | Midnight contrast |
+| --- | --- | --- | --- |
+| Tint blue | `#DCEAF6` | Benefits, information, Officer Elect | 12.5 |
+| Tint green | `#DDEBD8` | A mitigation, or something starting | 12.3 |
+| Tint red | `#FBE3E0` | A risk, only beside its mitigation | 12.5 |
+| Tint gold | `#FCEBAE` | Coordinator | 12.8 |
+| Tint purple | `#D3B5CE` | Committee Chair | 8.2 |
+| Tint purple light | `#EFE4ED` | Chair Elect | 12.4 |
+| Tint gray | `#D3D6DB` | Emeritus | 10.5 |
+| Tint break | `#EBE7DD` | Break columns in a progression chart | 12.4 |
+
+**Roles keep their colour across charts.** Executive Officer is solid Blue, Committee Chair is Tint purple, Coordinator is Tint gold, Emeritus is Tint gray. Elect is a pale tint of the role's colour, Immediate Past is White with a 3px outline in it (`#B78BB0` for Chairs), a member is White with a Mist outline, a provisional member has a dashed outline, and leave is hatched gray. See `paths.html` and `progression.html` in [`../slides/templates/`](../slides/templates/).
+
 ## Other NCSSM colours
 
-NCSSM's brand guide also lists these. The YAC hasn't used them yet. Reach for them only when you need more categories than Blue and Orange can carry (a chart with five series, say), and check contrast first.
+NCSSM's brand guide also lists these. They show up in topic icons, confetti and role charts. Otherwise use them only when you need more categories than Blue and Orange can carry (a chart with five series, say), and check contrast first.
 
 | Token | Hex | Pantone |
 | --- | --- | --- |
