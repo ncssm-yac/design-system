@@ -1,6 +1,6 @@
 # Topic icons
 
-Fourteen small pictures for ideas that come up in YAC slides: growth, a handoff, a calendar, advice. Flat shapes on a soft tinted circle, drawn for the December 2026 Leadership Retreat deck.
+Eighteen small pictures for ideas that come up in YAC slides: growth, a handoff, a calendar, advice, the YAC’s four big events. Flat shapes on a soft tinted circle, drawn for the December 2026 Leadership Retreat deck.
 
 Status: **v1** (December 2026).
 
@@ -20,6 +20,10 @@ Status: **v1** (December 2026).
 | <img src="png/advice.png" width="56" alt=""> | `advice` | Advice, mentoring, support |
 | <img src="png/away.png" width="56" alt=""> | `away` | Time away, studying abroad |
 | <img src="png/select.png" width="56" alt=""> | `select` | Choosing, applying, approving |
+| <img src="png/leaf.png" width="56" alt=""> | `leaf` | Fall, and the Fall Retreat |
+| <img src="png/pumpkin.png" width="56" alt=""> | `pumpkin` | Yaksgiving, a November dinner |
+| <img src="png/snowflake.png" width="56" alt=""> | `snowflake` | Winter, and the Winter Retreat |
+| <img src="png/cloche.png" width="56" alt=""> | `cloche` | A dinner or banquet |
 
 ## Which file
 
@@ -29,7 +33,7 @@ Status: **v1** (December 2026).
 ## Rules
 
 **Do**
-- Put an icon beside a heading it explains. 120px in a big card, 68px in a small one.
+- Put an icon beside a heading it explains. 140px in an event card, 120px in a big card, 96px in a feedback card, 68px in a small one.
 - Use them on Paper or White.
 - Give every card in a set an icon, or none of them.
 
@@ -56,3 +60,4 @@ node scripts/build.mjs --png     # drop --png for SVGs only, which needs no depe
 
 - **Drawn, not a stock set.** Stock icons are single-colour lines and looked out of place next to Yakkety's flat, rounded art.
 - **Icons sit beside headings only.** YAC decks used almost no icons before this. They were added to make a text-heavy deck friendlier, not to replace the Orange dot.
+- **One icon per event.** `leaf`, `pumpkin`, `snowflake` and `cloche` (January 2027) stand for the Fall Retreat, Yaksgiving, Winter Retreat and Spring Banquet. Keep the same icon for the same event across decks.

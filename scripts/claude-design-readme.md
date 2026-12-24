@@ -19,7 +19,8 @@ The visual identity of NCSSM's Young Alumni Council (YAC): NCSSM Blue as the gro
 - `orange` is 2.8:1 on `paper`: use it for shapes and for text at 36px bold or larger. Below that, use `orange-deep` (4.7:1). Never set `orange` text on `blue` (2.1:1).
 - Use `white` for cards on `paper`; `fog` for outlined-card borders and image placeholders; `mist` for hairlines and dashed placeholder frames; `blue-tint` for chart bars that aren't the highlight.
 - `blue-deep` is the frame behind text on a photo divider until the photo is in; `night` is a placeholder or raised surface on `midnight`.
-- `cool-gray`, `light-blue`, `purple`, `gold` and `green` are NCSSM's other brand colours. The YAC hasn't used them; reach for them only for a chart that needs more than two series, and check contrast first.
+- Use the `tint-*` colours for panels and role charts, always with `midnight` text and a label: `tint-blue` for benefits, `tint-red` for a risk, `tint-green` for its mitigation. In role charts keep `blue` for Executive Officers, `tint-purple` for Committee Chairs, `tint-gold` for Coordinators and `tint-gray` for Emeritus.
+- `cool-gray`, `light-blue`, `purple`, `gold` and `green` are NCSSM's other brand colours. Use them outside role charts, icons and confetti only for a chart that needs more than two series, and check contrast first.
 - `yakkety-*` colours belong to the mascot only. Don't use Toffee as a UI accent; the YAC accent is `orange`.
 
 ## Type
@@ -45,8 +46,10 @@ The visual identity of NCSSM's Young Alumni Council (YAC): NCSSM Blue as the gro
 
 The components are slide markup, not a code library. Copy a card's HTML into a Claude Design slide (`project/slides/<id>.html`); slides take inline styles only, so the markup carries hex values of these tokens.
 
-- **Slide pieces**: `Eyebrow`, `AccentItem`, `RuledCard`, `OutlinedCard`, `CalloutPanel`, `ColumnHeader`, `Placeholder`, `SlideFooter`, `SpeechBubble`, `TopicIcons`.
-- **Slide templates**: `CoverSlide`, `AgendaSlide`, `DividerSlide`, `PhotoDividerSlide`, `AnnouncementsSlide`, `StatementSlide`, `TwoColumnSlide`, `StatChartSlide`, `PhotoGridSlide`, `CatalystTeaseSlide`, `CatalystRevealSlide`, `ClosingSlide`, `CelebrationCoverSlide`, `DiscussionSlide`, `IconCardsSlide`, `TimelineSlide`.
+- **Slide pieces**: `Eyebrow`, `AccentItem`, `RuledCard`, `OutlinedCard`, `CalloutPanel`, `ColumnHeader`, `Placeholder`, `SlideFooter`, `SpeechBubble`, `GroupTab`, `RiskMitigation`, `TopicIcons`.
+- **Slide templates**: `CoverSlide`, `AgendaSlide`, `DividerSlide`, `PhotoDividerSlide`, `AnnouncementsSlide`, `StatementSlide`, `TwoColumnSlide`, `StatChartSlide`, `PhotoGridSlide`, `CatalystTeaseSlide`, `CatalystRevealSlide`, `ClosingSlide`, `CelebrationCoverSlide`, `DiscussionSlide`, `IconCardsSlide`, `TimelineSlide`, `YakketyDividerSlide`, `FeedbackSlide`, `ProposedChangeSlide`, `EventCardsSlide`, `PathsSlide`, `ProgressionSlide`.
+
+To propose a change, run `FeedbackSlide` → `YakketyDividerSlide` → one `ProposedChangeSlide` per change → an appendix. State each change in the title; don't add before-and-after or comparison slides.
 
 A biweekly runs: `CoverSlide` (doubles as the opener) → `AgendaSlide` (sections 01–05, no times) → a `DividerSlide` before each section and content slides inside it → `CatalystTeaseSlide` → `CatalystRevealSlide` → `ClosingSlide`, which is always last. Every slide uses `data-transition="fade"` except the Catalyst tease, which uses `magic` so `#catalyst-dot` carries into the reveal.
 
@@ -64,6 +67,7 @@ A biweekly runs: `CoverSlide` (doubles as the opener) → `AgendaSlide` (section
 - For a round profile picture (Google Chat, Yaktion Items) use `yakkety-avatar` (the platform crops the circle) or `yakkety-avatar-circle` where nothing crops it; for an app icon use `yakkety-icon`.
 - For the name as a logo, use `yakkety-wordmark-toffee` (lowercase "yakkety"; `-chocolate` on the cream tile or when small, `-white` on dark), or a lockup with the mascot: `yakkety-lockup-horizontal-light` for headers and footers, `yakkety-lockup-stacked-light` for title slides. Never retype the name in a font to imitate it. In running text it's written Yakkety.
 - Place the mascot on `paper`, `white` or `yakkety-cream-tile` only, with a quarter of its width as clear space. Never on `blue`, `orange` or `midnight`, never recoloured, cropped or given props. On a dark background use `yakkety-lockup-horizontal-dark` or `yakkety-lockup-stacked-dark`, which put it on its cream circle.
+- `yakkety-listening` is a slide pose for `FeedbackSlide` only, not one of the expressions.
 - It appears when it has something to say: tech updates, the AI workshop, a status. It is not decoration on every slide.
 
 ## Member images
@@ -73,6 +77,6 @@ A biweekly runs: `CoverSlide` (doubles as the opener) → `AgendaSlide` (section
 
 ## Iconography
 
-- Topic icons (`TopicIcons`) sit beside a heading in a card, at 120px or 68px, on `paper` or `white`. They are never bullets or decoration: the Orange dot still does the work of a marker. In Claude Design slides, `<x-icon>` is fine for a media frame (`Play`, `Image`) in `orange` on `midnight`.
+- Topic icons (`TopicIcons`) sit beside a heading in a card, at 140px, 120px, 96px or 68px, on `paper` or `white`. They are never bullets or decoration: the Orange dot still does the work of a marker. In Claude Design slides, `<x-icon>` is fine for a media frame (`Play`, `Image`) in `orange` on `midnight`.
 - No emoji as icons or section markers.
 - QR codes stand in for links on slides: 200–232px square, on a `white` card, with a `slide-label-small` caption ("RSVP", "Scan to open").

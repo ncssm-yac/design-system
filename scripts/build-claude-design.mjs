@@ -48,6 +48,7 @@ const ASSETS = {
       "yakkety-done.svg": ["2576e0e1c2cfbe447aaaae2fc6f34e49", "yakkety-mascot/svg/yakkety-done.svg"],
       "yakkety-needs-you.svg": ["2685707a16f97bbe478a5b1aa3a7f8c7", "yakkety-mascot/svg/yakkety-needs-you.svg"],
       "yakkety-oops.svg": ["4576dd6848ffc952505697cf949c9a39", "yakkety-mascot/svg/yakkety-oops.svg"],
+      "yakkety-listening.svg": ["f57380984c688d4943bba87610d7f2ad", "yakkety-mascot/poses/yakkety-listening.svg"],
       "yakkety-icon.svg": ["092bc8910fb91393b893dc0ded3e9f18", "yakkety-mascot/icon/yakkety-icon.svg"],
       "yakkety-icon-512.png": ["227c94214ee892258909ffde1ac2bdc0", "yakkety-mascot/icon/png/yakkety-icon-512.png"],
       "yakkety-avatar.svg": ["905b6fef8929890f4b495ed8c250bb3c", "yakkety-mascot/avatar/yakkety-avatar.svg"],
@@ -68,7 +69,7 @@ const ASSETS = {
 
 // ---------- tokens.json ----------
 const colorTokens = [];
-for (const group of ["brand", "neutral", "dark", "ncssm"]) {
+for (const group of ["brand", "neutral", "tint", "dark", "ncssm"]) {
   for (const [name, t] of Object.entries(C[group])) {
     const pantone = t.pantone ? ` Pantone ${t.pantone}.` : "";
     colorTokens.push({ name, value: t.value.replace(/\s+/g, ""), usage: t.usage + pantone });
@@ -161,6 +162,7 @@ const TEMPLATES = [
   ["agenda", "AgendaSlide", "Agenda", "Numbered columns with 6px top rules; the current section in Orange. Paper."],
   ["divider", "DividerSlide", "Section divider", "Eyebrow and a 144px section name, centred vertically. Blue."],
   ["divider-photo", "PhotoDividerSlide", "Photo divider", "The divider over a full-bleed photo, text at the bottom. Blue."],
+  ["divider-yakkety", "YakketyDividerSlide", "Yakkety divider", "A section divider with Yakkety on a cream circle. Blue."],
   ["announcements", "AnnouncementsSlide", "Announcements", "Three label-and-line items beside Orange left rules. Paper."],
   ["statement", "StatementSlide", "Statement", "A sentence headline, numbered outlined cards and one Blue key-date card. Paper."],
   ["two-column", "TwoColumnSlide", "Two columns", "Two ruled columns and a Blue Discuss panel. Paper."],
@@ -171,6 +173,11 @@ const TEMPLATES = [
   ["cover-celebration", "CelebrationCoverSlide", "Celebration cover", "The cover with confetti and a laughing Yakkety. Blue."],
   ["discussion", "DiscussionSlide", "Discussion", "Two or three open questions in big cream boxes. Paper."],
   ["icon-cards", "IconCardsSlide", "Icon cards", "Four ideas, each with a topic icon. Paper."],
+  ["feedback", "FeedbackSlide", "What we heard", "Four points of feedback in white cards, with Yakkety listening. Paper."],
+  ["proposed-change", "ProposedChangeSlide", "Proposed change", "Large bullets, benefits, then each risk with an arrow to its mitigation. Paper."],
+  ["event-cards", "EventCardsSlide", "Event cards", "Two events side by side, each with an icon, a month and two panels. Paper."],
+  ["paths", "PathsSlide", "Paths", "Example paths through YAC roles, by semester. Paper."],
+  ["progression", "ProgressionSlide", "Progression", "Who holds a role and what comes next, with breaks as narrow columns. Paper."],
   ["timeline", "TimelineSlide", "Timeline", "Rows of bars over time, with a Today line and a key. Paper."],
   ["closing", "ClosingSlide", "Before we go", "Orange-ruled cards and a Blue card for the next meeting. Paper."],
 ];
@@ -189,16 +196,23 @@ const WHEN = {
   CelebrationCoverSlide: "Use it for retreats, socials and end-of-semester decks; regular meetings use CoverSlide. Yakkety stays on the cream circle. Keep each title line under about 11 characters.",
   DiscussionSlide: "Use it when the room should talk. Questions are open-ended and under about 15 words. The strip on top is optional: up to four ideas, headings only. Shorten the last question if it gets close to Yakkety.",
   IconCardsSlide: "Use it for two to four ideas or principles. Pick icons from TopicIcons; if one idea has no fitting icon, drop all of them.",
+  YakketyDividerSlide: "Use it before a section in a deck without member presenters or a strong photo. Yakkety is `yakkety-idle` for a normal section and `yakkety-thinking` for an appendix. Keep each title line under about 11 characters.",
+  FeedbackSlide: "Use it before proposing changes, to check you understood. Up to four points in the group's words, each with a topic icon. Never say who gave which feedback.",
+  ProposedChangeSlide: "Use one per change. The title states the change; don't add before-and-after or comparison slides. Four bullets at most, in regular sentences at 44px. Every risk gets its own mitigation box, joined by the arrow.",
+  EventCardsSlide: "Use it for two events of the same kind; put retreats and celebrations on separate slides. The Leadership panel is `tint-green` when someone starts and `tint-blue` when someone is announced. Each event keeps the same icon in every deck.",
+  PathsSlide: "Use it to show several good ways to take part. Columns are made-up characters, never real members. Each semester is 78px tall; merge a longer role into one box. Keep the role colours.",
+  ProgressionSlide: "Use it when people need to see handoffs semester by semester. Break columns are 92 to 106px and semesters 155px. Check dates with anyone named, and never name someone who hasn't been selected.",
   TimelineSlide: "Use it for terms, phases or plans over time. Columns start at 462px and are 190px wide. One bar per continuous stretch, hatched for tentative, row names in the left column.",
   ClosingSlide: "Use it as the last slide (“Before we go”); nothing comes after it. White cards with an Orange top rule for asks and dates, one Blue card for the next meeting. QR codes go at the bottom of a card (200 × 200, object-fit: contain), URLs in the notes.",
 };
 const YAK_SRC = /src="\.\.\/yakkety-mascot\/png\/yakkety-([a-z-]+)\.png"/g;
+const POSE_SRC = /src="\.\.\/yakkety-mascot\/poses\/yakkety-([a-z-]+)\.png"/g;
 const yakAsset = (s) => `/_blob/${ASSETS.Yakkety.files[`yakkety-${s}.svg`][0]}`;
 for (const [file, comp, label, subtitle] of TEMPLATES) {
   const section = read(`slides/templates/${file}.html`).trim();
   // In the repo Yakkety is a relative path; here it's the system's uploaded asset.
-  const staged = section.replace(/<section /, '<section class="slide" ').replace(YAK_SRC, (_, s) => `src="${yakAsset(s)}"`);
-  const portable = section.replace(YAK_SRC, 'src="yakkety-$1.svg"');
+  const staged = section.replace(/<section /, '<section class="slide" ').replace(YAK_SRC, (_, s) => `src="${yakAsset(s)}"`).replace(POSE_SRC, (_, s) => `src="${yakAsset(s)}"`);
+  const portable = section.replace(YAK_SRC, 'src="yakkety-$1.svg"').replace(POSE_SRC, 'src="yakkety-$1.svg"');
   out(`components/${comp}/preview.html`, `${marker("Slide templates", 540, subtitle)}
 ${FONT_LINK}
 ${BASE}
@@ -330,6 +344,23 @@ const PIECES = [
     guide: "Put it on every content slide; covers and dividers have none. A 56px round profile picture (the member's headshot with `object-fit:cover`, or a Blue circle with their initials in Paper when there is no headshot; Night with Haze on Midnight) then the presenter's first name in a `slide-footer` line in `slate` (`haze` on Midnight), pinned `right:128px; bottom:48px; width:800px`, right-aligned: the first name, `&` between two presenters, one picture per presenter. No slide numbers, so slides can move at the last minute. A slide with a footer uses padding 128px 128px 160px.",
   },
   {
+    name: "GroupTab", sub: "Blue tab on the top edge naming a group of slides.",
+    html: `<div style="position:relative;width:1100px;height:200px;background:#f7f5f0">
+  <p style="position:absolute;left:48px;top:0px;background:#346094;color:#ffffff;font-size:26px;font-weight:700;line-height:32px;padding:16px 28px;border-radius:0 0 14px 14px">Proposed Changes</p>
+  <h3 style="position:absolute;left:48px;top:96px;width:1000px;font-size:54px;font-weight:700;line-height:1.15;letter-spacing:-1px">[The main change, as a sentence]</h3>
+</div>`,
+    guide: "Put the same tab on every slide of a group, such as Proposed Changes or Appendix, pinned `left:128px; top:0`. It replaces the eyebrow, and the slide's top padding drops to 88px so the title sits just under it.",
+  },
+  {
+    name: "RiskMitigation", sub: "A risk, an arrow, and what we do about it.",
+    html: `<div style="padding:48px"><div style="display:flex;flex-direction:row;align-items:center">
+  <div style="width:358px;height:118px;background:#fbe3e0;border-radius:16px;padding:0 26px;display:flex;align-items:center"><p style="font-size:29px;font-weight:500;line-height:1.3">[A risk, in two short lines.]</p></div>
+  <p style="width:84px;font-size:64px;font-weight:700;line-height:1;text-align:center;color:#346094">→</p>
+  <div style="width:358px;height:118px;background:#ddebd8;border-radius:16px;padding:0 26px;display:flex;align-items:center"><p style="font-size:29px;font-weight:500;line-height:1.3">[What we do about it.]</p></div>
+</div></div>`,
+    guide: "One row per risk, under bold Risks and Mitigations headings. `tint-red`, a `blue` arrow, then `tint-green`, both boxes the same size, text in `midnight`. Keep the mitigation in its own box: written under the risk, it reads as a detail of the risk.",
+  },
+  {
     name: "SpeechBubble", sub: "Yakkety saying one short line.",
     html: `<div style="padding:48px"><div style="display:flex;flex-direction:row;align-items:center">
   <img src="yakkety-done.svg" alt="Yakkety the yak, laughing happily" style="width:127px;height:128px;object-fit:contain">
@@ -339,11 +370,11 @@ const PIECES = [
     guide: "Use it when Yakkety has one thing to say: a cheer, a nudge or the main point. One per slide, one line, up to about eight words, on `paper` or `white`. The image is `yakkety-<state>.svg` from the Yakkety assets: `done` for a cheer, `needs-you` for a question. If Yakkety is on the right, flip the tail to `M0 0L26 18L0 36z`. Never put a real person's words in the bubble.",
   },
   {
-    name: "TopicIcons", sub: "Fourteen flat icons on tinted circles, for slide cards.", height: 220,
+    name: "TopicIcons", sub: "Eighteen flat icons on tinted circles, for slide cards.", height: 310,
     html: `<div style="display:flex;flex-direction:row;flex-wrap:wrap;gap:32px 24px;padding:48px">
 ${Object.keys(ICONS).map((n) => `  <div style="width:144px;display:flex;flex-direction:column;align-items:center;gap:12px">${iconSVG(n, 120).replace(' xmlns="http://www.w3.org/2000/svg"', ' data-alt="decorative"')}<p style="font-size:24px;font-weight:600;color:#5a6878">${n}</p></div>`).join("\n")}
 </div>`,
-    guide: `Copy one \`<svg>\` beside the heading it explains: 120px in a big card, 68px in a small one. On \`paper\` or \`white\` only, never as a bullet, and never recoloured. Every card in a set gets one, or none do.\n\n${Object.entries(ICONS).map(([n, i]) => `- \`${n}\`: ${i.use}`).join("\n")}`,
+    guide: `Copy one \`<svg>\` beside the heading it explains: 140px in an event card, 120px in a big card, 96px in a feedback card, 68px in a small one. On \`paper\` or \`white\` only, never as a bullet, and never recoloured. Every card in a set gets one, or none do.\n\n${Object.entries(ICONS).map(([n, i]) => `- \`${n}\`: ${i.use}`).join("\n")}`,
   },
 ];
 for (const p of PIECES) {
@@ -432,6 +463,7 @@ Yakkety, the YAC's AI secretary: a Toffee yak with five expressions, an app icon
 - \`yakkety-done.svg\`: a real win; use sparingly.
 - \`yakkety-needs-you.svg\`: waiting on a decision.
 - \`yakkety-oops.svg\`: something failed; honest, not dramatic.
+- \`yakkety-listening.svg\`: a slide pose, hoof to ear, for the "What we heard" slide only. Not one of the five expressions.
 - \`yakkety-icon.svg\`, \`yakkety-icon-512.png\`: app icon on the \`yakkety-cream-tile\` background, rounded corners.
 - \`yakkety-avatar.svg\`, \`yakkety-avatar-512.png\`: round profile picture (Google Chat, Yaktion Items). Square on cream with extra margin, so a platform's circle crop never clips the horns or hooves.
 - \`yakkety-avatar-circle.svg\`: the avatar with its own circle, for places that show the image uncropped.
