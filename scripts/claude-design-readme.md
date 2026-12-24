@@ -49,7 +49,7 @@ The components are slide markup, not a code library. Copy a card's HTML into a C
 - **Slide pieces**: `Eyebrow`, `AccentItem`, `RuledCard`, `OutlinedCard`, `CalloutPanel`, `ColumnHeader`, `Placeholder`, `SlideFooter`, `SpeechBubble`, `GroupTab`, `RiskMitigation`, `TopicIcons`.
 - **Slide templates**: `CoverSlide`, `AgendaSlide`, `DividerSlide`, `PhotoDividerSlide`, `AnnouncementsSlide`, `StatementSlide`, `TwoColumnSlide`, `StatChartSlide`, `PhotoGridSlide`, `CatalystTeaseSlide`, `CatalystRevealSlide`, `ClosingSlide`, `CelebrationCoverSlide`, `DiscussionSlide`, `IconCardsSlide`, `TimelineSlide`, `YakketyDividerSlide`, `FeedbackSlide`, `ProposedChangeSlide`, `EventCardsSlide`, `PathsSlide`, `ProgressionSlide`.
 
-To propose a change, run `FeedbackSlide` → `YakketyDividerSlide` → one `ProposedChangeSlide` per change → an appendix. State each change in the title; don't add before-and-after or comparison slides.
+To propose a change, run `FeedbackSlide` → `YakketyDividerSlide` → one `ProposedChangeSlide` per change → an appendix. State each change in the title.
 
 A biweekly runs: `CoverSlide` (doubles as the opener) → `AgendaSlide` (sections 01–05, no times) → a `DividerSlide` before each section and content slides inside it → `CatalystTeaseSlide` → `CatalystRevealSlide` → `ClosingSlide`, which is always last. Every slide uses `data-transition="fade"` except the Catalyst tease, which uses `magic` so `#catalyst-dot` carries into the reveal.
 
@@ -63,11 +63,10 @@ A biweekly runs: `CoverSlide` (doubles as the opener) → `AgendaSlide` (section
 
 ## Yakkety
 
-- Yakkety is the YAC's AI secretary, a Toffee yak. Use the `Yakkety` assets: `yakkety-idle` by default, `yakkety-thinking` while working, `yakkety-needs-you` when waiting on someone, `yakkety-oops` for a failure, and `yakkety-done` only for real wins.
+- Yakkety is the YAC's AI secretary, a Toffee yak. Use the `Yakkety` assets: `yakkety-idle` by default, `yakkety-thinking` while working, `yakkety-needs-you` when waiting on someone, `yakkety-oops` for a failure, `yakkety-listening` when taking in or asking for feedback, and `yakkety-done` only for real wins.
 - For a round profile picture (Google Chat, Yaktion Items) use `yakkety-avatar` (the platform crops the circle) or `yakkety-avatar-circle` where nothing crops it; for an app icon use `yakkety-icon`.
 - For the name as a logo, use `yakkety-wordmark-toffee` (lowercase "yakkety"; `-chocolate` on the cream tile or when small, `-white` on dark), or a lockup with the mascot: `yakkety-lockup-horizontal-light` for headers and footers, `yakkety-lockup-stacked-light` for title slides. Never retype the name in a font to imitate it. In running text it's written Yakkety.
 - Place the mascot on `paper`, `white` or `yakkety-cream-tile` only, with a quarter of its width as clear space. Never on `blue`, `orange` or `midnight`, never recoloured, cropped or given props. On a dark background use `yakkety-lockup-horizontal-dark` or `yakkety-lockup-stacked-dark`, which put it on its cream circle.
-- `yakkety-listening` is a slide pose for `FeedbackSlide` only, not one of the expressions.
 - It appears when it has something to say: tech updates, the AI workshop, a status. It is not decoration on every slide.
 
 ## Member images

@@ -15,8 +15,9 @@ export const TOFFEE = {
 export const INK = "#1E1B2E"; // pupils and closed eyes
 export const TONGUE = "#F27B8E";
 export const SWEAT = "#8FD3F5";
+export const SOUND = "#D57E00"; // sound waves beside the listening ear
 
-export const STATES = ["idle", "thinking", "done", "needs-you", "oops"];
+export const STATES = ["idle", "thinking", "done", "needs-you", "oops", "listening"];
 
 function fringe(c) {
   // Arc over the head, then a row of rounded tufts hanging over the eyes
@@ -36,7 +37,7 @@ function eyes(state) {
     return `<path d="M58,110 Q74,94 90,110" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/>` +
       `<path d="M110,110 Q126,94 142,110" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
   }
-  const look = { idle: [0, 3], thinking: [-6, -4], "needs-you": [0, 1], oops: [7, 4] }[state] || [0, 3];
+  const look = { idle: [0, 3], thinking: [-6, -4], "needs-you": [0, 1], oops: [7, 4], listening: [-9, 1] }[state] || [0, 3];
   const r = state === "needs-you" ? 10 : 13;
   const eye = (cx) => `<circle cx="${cx}" cy="106" r="24" fill="#FFFFFF"/>` +
     `<circle cx="${cx + look[0]}" cy="${106 + look[1]}" r="${r}" fill="${INK}"/>` +
@@ -51,6 +52,7 @@ function mouth(c, state) {
     case "thinking": return `<path d="M93,152 Q101,148 109,153" ${s}/>`;
     case "needs-you": return `<ellipse cx="100" cy="152" rx="5" ry="6.5" fill="${c.hoof}"/>`;
     case "oops": return `<path d="M87,153 q6.5,-5 13,0 q6.5,5 13,0" ${s}/>`;
+    case "listening": return `<path d="M87,150 Q100,160 113,150" ${s}/>`;
     default: return `<path d="M87,147 Q100,161 113,147" ${s}/>`;
   }
 }
@@ -59,6 +61,13 @@ function extra(c, state) {
   if (state === "thinking") return `<circle cx="176" cy="40" r="4" fill="${c.dark}"/><circle cx="186" cy="26" r="5.5" fill="${c.dark}"/><circle cx="196" cy="9" r="7" fill="${c.dark}"/>`;
   if (state === "needs-you") return `<g transform="translate(166,6)"><rect width="30" height="30" rx="10" fill="${INK}"/><path d="M8,30 L4,40 L16,30Z" fill="${INK}"/><rect x="13" y="6" width="4.4" height="12" rx="2.2" fill="#FFFFFF"/><circle cx="15.2" cy="23" r="2.4" fill="#FFFFFF"/></g>`;
   if (state === "oops") return `<path d="M44,62 C44,62 34,76 34,82 a10,10 0 0 0 20,0 C54,76 44,62 44,62Z" fill="${SWEAT}"/>`;
+  if (state === "listening") {
+    // Two sound waves, then an arm cupping a hoof to the ear
+    const wave = (d) => `<path d="${d}" stroke="${SOUND}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    return wave("M-8.8,77 A34,34 0 0 1 3,65.6") + wave("M-16.5,70.4 A44,44 0 0 1 -3.3,57.7") +
+      `<path d="M52,166 C32,166 16,152 8,126" stroke="${c.dark}" stroke-width="21" fill="none" stroke-linecap="round"/>` +
+      `<path transform="translate(4,-6)" d="M-14,117 C-13,106 -4,108 2,112 C9,109 17,110 17,120 C18,134 10,141 1,141 C-9,140 -15,130 -14,117Z" fill="${c.hoof}"/>`;
+  }
   return "";
 }
 
@@ -69,13 +78,17 @@ function character(c, state, withExtras, id) {
   const horn = `<path d="${hornPath}" fill="${c.hoof}"/><path d="${hornPath}" fill="${c.horn}" clip-path="url(#${id}-tip)"/>`;
   const ear = `<ellipse cx="30" cy="102" rx="15" ry="8.5" transform="rotate(-24 30 102)" fill="${c.dark}"/>` +
     `<ellipse cx="31.5" cy="101.5" rx="8" ry="4.2" transform="rotate(-24 31.5 101.5)" fill="${c.light}"/>`;
+  // Listening: the ear on the hoof's side is bigger and perked up
+  const nearEar = state === "listening"
+    ? `<g transform="rotate(16 36 100)"><ellipse cx="18" cy="98" rx="24" ry="15" fill="${c.dark}"/><ellipse cx="20" cy="98" rx="15" ry="8.5" fill="${c.light}"/></g>`
+    : ear;
   const mirror = (s) => `<g transform="translate(200,0) scale(-1,1)">${s}</g>`;
   const hem = [50, 66, 82, 100, 118, 134, 150].map((x) => `<circle cx="${x}" cy="187" r="10" fill="${c.dark}"/>`).join("");
   const freckles = [[49, 139, 3.4], [57, 143.5, 3.4], [48, 147.5, 3]]
     .map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c.dark}"/><circle cx="${200 - x}" cy="${y}" r="${r}" fill="${c.dark}"/>`).join("");
-  return [
+  const art = [
     `<defs><clipPath id="${id}-tip"><rect x="0" y="0" width="60" height="31"/></clipPath></defs>`,
-    horn, mirror(horn), ear, mirror(ear),
+    horn, mirror(horn), nearEar, mirror(ear),
     `<path d="M100,34 C142,34 164,60 166,102 C168,142 168,178 152,190 L48,190 C32,178 32,142 34,102 C36,60 58,34 100,34Z" fill="${c.body}"/>`,
     `<ellipse cx="100" cy="166" rx="42" ry="26" fill="${c.light}"/>`,
     `<rect x="64" y="184" width="24" height="20" rx="8" fill="${c.hoof}"/><rect x="112" y="184" width="24" height="20" rx="8" fill="${c.hoof}"/>`,
@@ -86,6 +99,8 @@ function character(c, state, withExtras, id) {
     eyes(state), fringe(c), mouth(c, state),
     withExtras ? extra(c, state) : "",
   ].join("\n  ");
+  // The raised arm reaches past the left edge, so shift the drawing to keep it in frame
+  return state === "listening" && withExtras ? `<g transform="translate(17,0)">${art}</g>` : art;
 }
 
 /** Full-body mascot on a transparent background. */

@@ -100,7 +100,6 @@ Every slide uses `data-transition="fade"`, except the Catalyst tease, which uses
 
 From the January 2027 leadership plan deck:
 
-- **State the change; don't compare.** Before-and-after slides and comparison tables were tried and dropped. A title that says the change, with short bullets, was easier to follow.
 - **A mitigation gets its own box and an arrow.** Written under the risk, it read as a detail of the risk.
 - **Large type, few words.** 30px bullets were too small to read in the room, so they went to 44px and the wording was cut to fit.
 - **Tints, not more Orange.** Light blue, green and red carry the meaning. Orange stays for the dot and the Today marker.
